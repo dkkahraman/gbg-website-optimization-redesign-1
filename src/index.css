@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+@import "tailwindcss";
+@import "./tokens.css";
+
+@theme {
+  /* Hallmark design system — token aliases for Tailwind utilities */
+  --color-gbg-paper:   oklch(98% 0.004 264);
+  --color-gbg-paper-2: oklch(94% 0.006 264);
+  --color-gbg-paper-3: oklch(90% 0.010 264);
+  --color-gbg-ink:     oklch(18% 0.100 264);
+  --color-gbg-ink-2:   oklch(45% 0.050 264);
+  --color-gbg-ink-3:   oklch(62% 0.030 264);
+  --color-gbg-rule:    oklch(90% 0.008 264);
+  --color-gbg-accent:  oklch(52% 0.220 2);
+  --color-gbg-focus:   oklch(55% 0.180 264);
+  --color-gbg-surface: oklch(100% 0.000 264);
+
+  /* Legacy aliases — kept for backward compat during migration */
+  --color-gbg-navy:         oklch(30% 0.120 264);
+  --color-gbg-navy-light:   oklch(38% 0.110 264);
+  --color-gbg-violet:       oklch(52% 0.080 270);
+  --color-gbg-violet-light: oklch(63% 0.065 270);
+  --color-gbg-violet-pale:  oklch(80% 0.040 270);
+  --color-gbg-magenta:      oklch(52% 0.220 2);
+  --color-gbg-magenta-light:oklch(58% 0.200 5);
+  --color-gbg-magenta-pale: oklch(88% 0.060 5);
+  --color-gbg-white:        oklch(98% 0.004 264);
+  --color-gbg-dark:         oklch(18% 0.100 264);
+  --color-gbg-gray:         oklch(50% 0.015 264);
+  --color-gbg-gray-light:   oklch(95% 0.006 264);
+
+  --font-sans:    "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono:    ui-monospace, "JetBrains Mono", monospace;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.02em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Custom bAV Calculator Slider */
+.gbg-slider {
+  -webkit-appearance: none;
+  width: 100%;
+  background: transparent;
+}
+.gbg-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  cursor: pointer;
+  margin-top: -10px;
+  box-shadow: 0 0 12px oklch(52% 0.220 2 / 0.4);
+  transition: transform var(--dur-short) var(--ease-out),
+              box-shadow var(--dur-short) var(--ease-out);
+}
+.gbg-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 16px oklch(52% 0.220 2 / 0.6);
+}
+.gbg-slider::-webkit-slider-runnable-track {
+  width: 100%;
+  height: 4px;
+  cursor: pointer;
+  background: oklch(100% 0 0 / 0.2);
+  border-radius: var(--radius-sm);
+}
+.gbg-slider:focus {
+  outline: none;
+}
+.gbg-slider:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}

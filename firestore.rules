@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /leads/{doc} {
+      allow read, write: if true;
+    }
+    match /calculator_events/{doc} {
+      allow read, write: if true;
+    }
+    match /newsletter_subscribers/{doc} {
+      allow read, write: if true;
+    }
+    match /bav_live_data/{doc} {
+      allow read, write: if true;
+    }
+    match /homepage_ticker/{doc} {
+      allow read, write: if true;
+    }
+    match /scanner_results/{doc} {
+      allow read, write: if true;
+    }
+    match /urteilsradar/{doc} {
+      allow read, write: if true;
+    }
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "name": "GBG Consulting",
+  "description": "Marketing-Website für GBG – Consulting für betriebliche Altersversorgung GmbH (Phase 1)",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
